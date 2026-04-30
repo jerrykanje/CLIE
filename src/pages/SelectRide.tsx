@@ -5,30 +5,11 @@ import { X, Plus, Calendar, Users, User, Briefcase, ChevronDown, RefreshCw } fro
 import { PromoDetailsPanel } from '../components/PromoDetailsPanel';
 import { useRideContext } from '../contexts/RideContext';
 import { apiPost } from '../config/api';
-
-// Car icons mapping - use ONLY local images, NO emojis
-const RIDE_ICONS: Record<string, { image: string; color: string }> = {
-  'ride_economy': { image: '/cars/economy.png', color: 'bg-[#5B2EFF]/10' },
-  'ride_comfort': { image: '/cars/comfort.png', color: 'bg-gray-100' },
-  'ride_xl': { image: '/cars/xl.png', color: 'bg-blue-100' },
-  'ride_women': { image: '/cars/xxl.png', color: 'bg-pink-100' },
-  'aletwende': { image: '/cars/aletwende.png', color: 'bg-yellow-100' },
-  'economy': { image: '/cars/economy.png', color: 'bg-[#5B2EFF]/10' },
-  'comfort': { image: '/cars/comfort.png', color: 'bg-gray-100' },
-  'xl': { image: '/cars/xl.png', color: 'bg-blue-100' },
-  'women': { image: '/cars/xxl.png', color: 'bg-pink-100' },
-};
-
-// Backend response type
-interface BackendRideOption {
-  category: string;
-  title: string;
-  enabled: boolean;
-  eta: number;
-  price: number;
-  seats: number;
-  image: string;
-}
+import { 
+  getVehicleConfig, 
+  filterOptionsByService,
+  BackendRideOption 
+} from '../config/vehicleConfig';
 
 interface SelectRideProps {
   destination: string;
